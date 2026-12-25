@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build FABSCAM APK
@@ -27,8 +30,23 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Build debug APK
-        run: gradle assembleDebug
+      - name: Build APK with retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt"
+
+            if gradle assembleDebug --no-daemon --max-workers=2; then
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed. Waiting before retry..."
+              sleep $((attempt * 30))
+            fi
+          done
+
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
