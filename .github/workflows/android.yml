@@ -30,13 +30,42 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Build APK with retries
+      - name: Validate Android Manifest
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("app/src/main/AndroidManifest.xml")
+
+          print("Checking Android manifest:", path)
+
+          if not path.exists():
+              raise SystemExit("ERROR: AndroidManifest.xml was not found!")
+
+          print("File contents:")
+          print(path.read_text(encoding="utf-8"))
+
+          ET.parse(path)
+
+          print("SUCCESS: Android manifest is valid XML.")
+          PY
+
+      - name: Build APK with detailed logs and retries
         shell: bash
         run: |
           for attempt in 1 2 3; do
-            echo "Build attempt $attempt"
+            echo "=================================="
+            echo "FABSCAM BUILD ATTEMPT $attempt"
+            echo "=================================="
 
-            if gradle assembleDebug --no-daemon --max-workers=2; then
+            if gradle assembleDebug \
+              --no-daemon \
+              --max-workers=2 \
+              --stacktrace \
+              --info; then
+              echo "FABSCAM BUILD SUCCESSFUL!"
               exit 0
             fi
 
@@ -46,9 +75,10 @@ jobs:
             fi
           done
 
+          echo "All build attempts failed."
           exit 1
 
-      - name: Upload APK
+      - name: Upload FABSCAM APK
         uses: actions/upload-artifact@v4
         with:
           name: FABSCAM-debug-APK
