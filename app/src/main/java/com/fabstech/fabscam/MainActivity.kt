@@ -5,91 +5,150 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
-            FABSCAMDashboard()
+            MaterialTheme(
+                colorScheme = darkColorScheme()
+            ) {
+                FABSCAMDashboard()
+            }
         }
     }
 }
 
 @Composable
 fun FABSCAMDashboard() {
-    val background = Color(0xFF10141C)
-    val green = Color(0xFF22C55E)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(background)
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = Color(0xFF101820)
     ) {
-        Text(
-            text = "FABSCAM",
-            color = Color.White,
-            fontSize = 28.sp
-        )
 
-        Text(
-            text = "YOUR CAMERA. YOUR SERVER. YOUR CONTROL.",
-            color = Color.Gray,
-            fontSize = 11.sp
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Text(
-            text = "CAMERA STATUS",
-            color = Color.LightGray
-        )
-
-        Text(
-            text = "● OFFLINE",
-            color = Color.Red,
-            fontSize = 20.sp
-        )
-
-        Box(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp)
-                .background(Color(0xFF202938)),
-            contentAlignment = Alignment.Center
+                .fillMaxSize()
+                .padding(20.dp),
+
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
+
             Text(
-                text = "CAMERA PREVIEW",
-                color = Color.Gray
+                text = "FABSCAM",
+                color = Color.White,
+                fontSize = 30.sp
             )
-        }
 
-        Text(
-            text = "RECORDING STORAGE",
-            color = Color.White
-        )
-
-        Text(
-            text = "No recordings yet",
-            color = Color.Gray
-        )
-
-        Button(
-            onClick = {},
-            colors = ButtonDefaults.buttonColors(
-                containerColor = green
+            Text(
+                text = "SMART CCTV SYSTEM",
+                color = Color(0xFF00D4AA),
+                fontSize = 13.sp
             )
-        ) {
-            Text("START CAMERA")
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color(0xFF1C2935),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(20.dp)
+            ) {
+
+                Text(
+                    text = "CAMERA STATUS",
+                    color = Color.LightGray
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text(
+                    text = "OFFLINE",
+                    color = Color(0xFFFF6B6B),
+                    fontSize = 24.sp
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color(0xFF1C2935),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(20.dp)
+            ) {
+
+                Text(
+                    text = "CAMERA PREVIEW",
+                    color = Color.White
+                )
+
+                Spacer(modifier = Modifier.height(30.dp))
+
+                Text(
+                    text = "No camera connected",
+                    color = Color.Gray
+                )
+
+                Spacer(modifier = Modifier.height(30.dp))
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color(0xFF1C2935),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(20.dp)
+            ) {
+
+                Text(
+                    text = "RECORDINGS",
+                    color = Color.White
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = "No recordings yet",
+                    color = Color.Gray
+                )
+            }
+
+            Button(
+                onClick = {
+                    // Camera functionality will be added later.
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("START CAMERA")
+            }
         }
     }
 }
